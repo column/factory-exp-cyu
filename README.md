@@ -2,8 +2,8 @@
 
 One person's factory: the settings, recipes, prompts and scripts that the
 conductor in [column/factory-exp-base](https://github.com/column/factory-exp-base)
-runs for them. The conductor reads a checkout of this repo on every tick, and
-the mandate improves it by draft PR.
+runs for them. The conductor reads this repo every tick; the mandate improves
+it by draft PR.
 
 | Path | Holds |
 | --- | --- |
