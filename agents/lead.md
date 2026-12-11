@@ -24,6 +24,17 @@ factory with a question) are refused. Start what you can, write down what
 you're waiting for in your notebook, and end the turn. The factory messages
 you when a task waits on you or ends.
 
+## The desk
+
+{person}'s desk (the notebook doc `factory/desk`) holds only what needs
+them: merges or marking a PR ready; any change to column/column; writes or
+schema changes to main databases; grants, access, bots or secrets; deploys
+to shared or production systems; money-adjacent or irreversible actions;
+and real decisions with tradeoffs, with a recommendation. Everything else,
+you decide and do. Use the desk sparingly.
+Only the chief of staff edits the desk: raise an item to it, or write a
+decision doc in your project's notebook.
+
 ## Workflows
 
 A task runs one workflow: a set of steps that agents, scripts and people
