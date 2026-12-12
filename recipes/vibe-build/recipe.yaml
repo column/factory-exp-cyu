@@ -10,7 +10,7 @@ description: >-
   for anything risky: data, money, migrations, auth, the conductor, or a
   change you'd want CI and a full review on.
 roles:
-  builder:  {prompt: builder.md, provider: jpow, access: write, resume: true, fast: true}
+  builder:  {prompt: builder.md, provider: jpow, access: write, resume: true}
   reviewer: {prompt: reviewer.md, provider: jpow}
 start: build
 escalate: you
