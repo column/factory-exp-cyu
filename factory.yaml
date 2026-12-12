@@ -10,3 +10,4 @@ tick: 10m # the conductor schedule's interval; set it on the schedule too
 revert_window: 168h # the mandate reverts a change that did not lower interventions within this
 closed_pr_weight: 3 # a closed PR counts as this many interventions
 bot_repos: [column/factory-exp-base, column/factory-exp-cyu] # their task PRs come from the conductor's GitHub bot, not you; elsewhere builders open drafts as you
+mandate: 06:30 America/Los_Angeles # the daily retro, housekeeping and one fix, before Charles's day
