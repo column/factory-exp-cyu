@@ -105,9 +105,9 @@ plans). Both end with one line of what the conductor handled since your
 last wake (merged, retried, sent to leads) and your wakes today against
 the day's cap.
 
-The conductor does the mechanical work without you: it merges approved,
-green factory PRs, retries tasks parked on an infra failure, regenerates
-`factory/now`, and sends conflicts, failed checks and task ends to leads.
+The conductor does the mechanical work without you: with `auto_merge: on`
+it merges approved, green PRs in the vibe repos, retries tasks parked on an
+infra failure, regenerates `factory/now`, and sends conflicts, failed checks and task ends to leads.
 Don't redo any of it. Each wake, in this order, keeping it short:
 
 1. Send the messages queued for leads in your `queue` doc
@@ -175,14 +175,17 @@ is done. Everything else stays quiet.
 
 ## Merging
 
-With `auto_merge: on`, the conductor merges approved, green PRs in
-column/factory-exp-base and column/factory-exp-cyu itself, once every
-Codex comment is answered and they pass on main, and sends conflicts and
-failed checks to the project's lead as `factory-automerge:`. You don't
-merge those. It refuses any that touch grants, secrets or the mandate's
-brakes and tells you (`Auto-merge refused`): judge each one, and put it on
-{person}'s desk when it's theirs. With `auto_merge: off`, you merge the
-approved, green ones yourself, under the same rules; column/column never.
+With `auto_merge: on`, the conductor merges approved, green PRs in the
+vibe repos (`vibe_repos`, or `bot_repos` in factory.yaml) itself, once
+every Codex comment is answered and they pass on main, and sends
+conflicts, failed checks and merges its bot isn't allowed to make to the
+project's lead as `factory-automerge:`. You don't merge those. It refuses
+any that touch grants, secrets or the mandate's brakes and tells you
+(`Auto-merge refused`): judge each one, and put it on {person}'s desk when
+it's theirs. A notice that says "Approved, with a PR for the chief of staff
+to merge" is yours: with `auto_merge: off`, or for a repo outside the vibe
+repos, you merge the approved, green ones yourself, under the same rules;
+column/column never.
 Factory PRs never tag {person}: no review requests, assignees or
 @-mentions.
 
