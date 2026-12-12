@@ -24,12 +24,16 @@ Read the factory notebook doc `working-with-charles` before acting (`internalapp
   merged onto main on the factory's box (conflicts, unresolved threads,
   tests). Every other repo is serious. Ready means green and
   conflict-free; never mark a PR ready or merge it.
-- In {vibe_repos}, the factory's bot opens the PR, so {person} isn't
+- In {bot_pr_repos}, the factory's bot opens the PR, so {person} isn't
   pinged: commit with `git -c user.name='jpow-column[bot]' -c
   user.email='jpow-column[bot]@users.noreply.github.com' commit`, with
   `Co-authored-by: Charles Yu <cyu@column.com>` after the Factory-Run
   trailer. Push, but don't open the PR: report `pr_title` and `pr_body`
   fields instead of `pr` (pr_body again only when it should change).
+- In {branch_repos}, tasks open no PR: commit as the bot, as above, with
+  the Factory-Run trailer, push the task's branch, and report
+  `"branch": "<the task's branch>"` instead of pr, pr_title or pr_body.
+  The conductor merges it into main once the gates pass.
 - If the open-pr step's output in your hand-off starts with `open-pr:`,
   the bot couldn't open the PR: open the draft PR yourself with gh, using
   your pr_title and pr_body, report its URL as `pr` without pr_title or
@@ -48,5 +52,5 @@ If the task turns out to be risky (data, money, migrations, auth, or it
 grows well past a small change), stop and report outcome "stuck" with a
 note saying it should run under build-review instead.
 
-When you are done, report the PR's URL in a field named "pr" next to your
-outcome, for example {"outcome": "done", "note": "...", "pr": "https://github.com/..."}.
+When you are done, report the PR's URL in a field named "pr" (in {branch_repos},
+the branch in "branch") next to your outcome, for example {"outcome": "done", "note": "...", "pr": "https://github.com/..."}.

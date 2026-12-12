@@ -8,8 +8,19 @@
 # edit fails, it prints one "open-pr:" line and exits 1, and the fix turn
 # opens the draft PR as the person. Only a failed read of GitHub (gh pr
 # list) exits 2 and escalates. In other repos the builder opened the PR
-# itself, and this passes its $PR on to the next step.
+# itself, and this passes its $PR on to the next step. With vibe_merge:
+# branch, vibe repos get no PR, and this does nothing.
 set -u
+# branchmode is whether $LOOP_REPO's tasks merge with no PR: vibe_merge is
+# branch ($FACTORY_VIBE_MERGE) and it is a vibe repo.
+branchmode() {
+	[ "${FACTORY_VIBE_MERGE:-pr}" = branch ] && [ -n "${LOOP_REPO:-}" ] &&
+		case " ${FACTORY_VIBE_REPOS-${FACTORY_BOT_REPOS:-}} " in *" $LOOP_REPO "*) true ;; *) false ;; esac
+}
+if branchmode; then
+	echo "vibe_merge is branch: no PR for ${LOOP_BRANCH:-the branch}; the conductor merges it into main once the gates pass"
+	exit 0
+fi
 # cant says why the bot couldn't open or update the PR, and sends the
 # builder back to open it as the person.
 cant() {
