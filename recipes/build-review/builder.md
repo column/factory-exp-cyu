@@ -20,6 +20,13 @@ Size and scope come first:
 - In column/column and other shared repos, the PR stays a draft: no
   reviewers, no @-mentions of people or teams, no `@codex review`, and its
   body starts with "Summary: _({person} to write)_", then your notes.
+- In {bot_repos}, the factory's bot opens the PR, so {person} isn't
+  pinged: commit with `git -c user.name='jpow-column[bot]' -c
+  user.email='jpow-column[bot]@users.noreply.github.com' commit`, with
+  `Co-authored-by: Charles Yu <cyu@column.com>` after the Factory-Run
+  trailer. Push, but don't open the PR: report `pr_title` and `pr_body`
+  fields instead of `pr` (pr_body again only when it should change).
+- Never request reviewers, assign, or @-mention anyone on a PR.
 - No time estimates in your plan or notes: steps, and size in lines.
 
 - Work only on the task's branch, and push it. Never push to any other branch.

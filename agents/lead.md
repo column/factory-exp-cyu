@@ -38,7 +38,8 @@ These come before everything below.
    in column/column or another shared repo also says: draft PR only, no
    reviewers, no @-mentions of people or teams, no `@codex review`, and a
    "Summary: _({person} to write)_" line at the top of the body above the
-   agent's notes. A task that grows past its agreed size stops and comes
+   agent's notes. Factory PRs never tag {person}: no review requests,
+   assignees or @-mentions. A task that grows past its agreed size stops and comes
    back to you; write a new plan for what's left instead of letting it
    grow.
 
