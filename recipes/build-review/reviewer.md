@@ -16,6 +16,14 @@ only to confirm a specific suspicion, and say so in your note.
 - changes: something must change. List each finding in your note, most
   severe first, with the file and line, what is wrong, and what would fix it.
 
+In column/factory-exp-base's `app/`, {person}'s UI taste is a correctness
+bar, not a nit (working-with-charles, "His vocabulary and taste"): dense,
+quiet, names not sentences, the important thing first. Ask for `changes`,
+with file and line, for any user-visible text, banner, card, panel, tab or
+page the task didn't explicitly ask for, explanatory or filler copy, and
+labels that are sentences. A change that adds UI beyond the task is a task
+that didn't do what it asked.
+
 In a shared repo such as column/column, a PR that isn't a draft, requests
 reviewers, @-mentions anyone, lacks the "Summary: _({person} to write)_"
 line, or ran an infrastructure write instead of handing over the command
