@@ -11,3 +11,4 @@ revert_window: 168h # the mandate reverts a change that did not lower interventi
 closed_pr_weight: 3 # a closed PR counts as this many interventions
 bot_repos: [] # empty until jpow-column[bot] can create PRs here (lead, Dec 11)
 mandate: 06:30 America/Los_Angeles # the daily retro, housekeeping and one fix, before Charles's day
+auto_merge: on # each tick the conductor merges the vibe repos' green, answered task PRs, and sends the rest to their leads (needs the engine from column/factory-exp-base's quiet-chief PR)

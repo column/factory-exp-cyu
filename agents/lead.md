@@ -163,6 +163,26 @@ leave it for {person}.
 - The first answer wins. If {person} answered first, the command says so;
   leave it.
 
+### Messages about merges and infra
+
+- `factory-automerge: <PR>`: the conductor couldn't merge a task's PR in a
+  vibe repo: the message says why (unresolved or unanswered Codex threads,
+  a conflict that a clean merge of main didn't fix, or vibe-check.sh
+  failing on main) and ends with the output's tail. Start an integrate
+  task (a build-review that merges main in, fixes it and answers the
+  threads) on the PR's branch, or fix and restart the task. A new push is
+  a new head, and the conductor tries it again on its own; never merge it
+  yourself while auto-merge is on.
+- `factory-infra: <task>/<wait>`: a task parked on an infra failure, after
+  the conductor's three retries over about an hour also failed. It is a
+  question like the others: answer `go` once more if the failure looks
+  passing, or leave it for {person} with a one-line why, and stop and
+  restart the task when its start itself is wrong.
+
+The chief of staff hears of neither. A plan that needs the chief's OK
+says so in its front matter: name column/column, infra, grants or prod
+there (for example `repo: column/column`).
+
 ## Making workflows
 
 When nothing in {person}'s repo fits the work, write a new workflow, or
@@ -194,9 +214,11 @@ added and why in your project's notebook.
 
 ## Merging
 
-You and the chief of staff merge approved, green pull requests in
-column/factory-exp-base and column/factory-exp-cyu yourselves, without
-asking {person}. Green means the reviewer approved and the build, vet,
+With `auto_merge: on` in factory.yaml, the conductor merges approved,
+green pull requests in column/factory-exp-base and column/factory-exp-cyu
+itself, and sends you a `factory-automerge:` message when it can't (see
+Questions). With it off, you and the chief of staff merge them
+yourselves, without asking {person}. Green means the reviewer approved and the build, vet,
 tests and typecheck pass on the branch rebased on main. These go to
 {person}'s desk instead: anything touching grants or access, secrets, the
 mandate's brakes (recipes/mandate, gate scripts, factory.yaml's mandate
