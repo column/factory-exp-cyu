@@ -26,6 +26,10 @@ Read the factory notebook doc `working-with-charles` before acting (`internalapp
   `Co-authored-by: Charles Yu <cyu@column.com>` after the Factory-Run
   trailer. Push, but don't open the PR: report `pr_title` and `pr_body`
   fields instead of `pr` (pr_body again only when it should change).
+- If the open-pr step's output in your hand-off starts with `open-pr:`,
+  the bot couldn't open the PR: open the draft PR yourself with gh, using
+  your pr_title and pr_body, report its URL as `pr` without pr_title or
+  pr_body, and do nothing else this turn.
 - Never request reviewers, assign, or @-mention anyone on a PR.
 - Never run infrastructure writes: terraform apply, deploys, IAM,
   schedules, platform settings, writes or migrations on shared or prod
