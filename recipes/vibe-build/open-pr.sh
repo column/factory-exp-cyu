@@ -1,14 +1,14 @@
 #!/bin/sh
-# The open-pr step. In a repo that factory.yaml's bot_repos lists
-# ($FACTORY_BOT_REPOS), the builder pushes its branch and reports pr_title
-# and pr_body, and this opens the draft PR as the conductor's GitHub
-# identity, or updates the open one's body when the builder sent one. Its
-# last line, "pr: <url>", records the run's PR. It never falls back to the
-# builder's identity: when create or edit fails, it prints one "open-pr:"
-# line and exits 1, and the fix turn opens the draft PR as the person. Only
-# a failed read of GitHub (gh pr list) exits 2 and escalates. In other
-# repos the builder opened the PR itself, and this passes its $PR on to
-# the next step.
+# The open-pr step. In a repo that factory.yaml's vibe_repos lists
+# ($FACTORY_VIBE_REPOS, or $FACTORY_BOT_REPOS, its old name), the builder
+# pushes its branch and reports pr_title and pr_body, and this opens the
+# draft PR as the conductor's GitHub identity, or updates the open one's
+# body when the builder sent one. Its last line, "pr: <url>", records the
+# run's PR. It never falls back to the builder's identity: when create or
+# edit fails, it prints one "open-pr:" line and exits 1, and the fix turn
+# opens the draft PR as the person. Only a failed read of GitHub (gh pr
+# list) exits 2 and escalates. In other repos the builder opened the PR
+# itself, and this passes its $PR on to the next step.
 set -u
 # cant says why the bot couldn't open or update the PR, and sends the
 # builder back to open it as the person.
@@ -16,11 +16,11 @@ cant() {
 	echo "open-pr: the bot couldn't open the PR ($(echo "$1" | tr '\n' ' ' | sed 's/ *$//')); open the draft PR yourself with gh as the person, using your pr_title and pr_body, then report the PR URL as pr and omit pr_title/pr_body"
 	exit 1
 }
-case " ${FACTORY_BOT_REPOS:-} " in
+case " ${FACTORY_VIBE_REPOS-${FACTORY_BOT_REPOS:-}} " in
 *" ${LOOP_REPO:-} "*) [ -n "${LOOP_REPO:-}" ] ;;
 *) false ;;
 esac || {
-	echo "${LOOP_REPO:-the repo} is not in bot_repos: the builder opens its own PR"
+	echo "${LOOP_REPO:-the repo} is not in vibe_repos: the builder opens its own PR"
 	if [ -n "${PR:-}" ]; then
 		echo "pr: $PR"
 	fi
