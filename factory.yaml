@@ -12,5 +12,6 @@ closed_pr_weight: 3 # a closed PR counts as this many interventions
 vibe_repos: [column/factory-exp-base, column/factory-exp-cyu] # the factory's own repos: the conductor's bot opens their task PRs and its box checks them; every other repo is serious, gated by GitHub's checks and review bots
 pr_author: person # jpow-column[bot] can't create PRs yet; builders open drafts as Charles (lead, Dec 11)
 mandate: 06:30 America/Los_Angeles # the daily retro, housekeeping and one fix, before Charles's day
+mandate_lead_project: factory-builder # the mandate's waits, stalls and ends go to this project's lead, not Charles (Dec 12)
 auto_merge: on # the conductor merges vibe repos' task branches into main as jpow-column[bot] (vibe_merge: branch; plans/branch-merge, Dec 12)
 vibe_merge: branch # vibe repos' tasks open no PR: the builder pushes the branch, the gates check it on the box, auto-merge merges it (the bot can push but can't create, ready or merge PRs)
