@@ -200,8 +200,13 @@ asking {person}. Green means the reviewer approved and the build, vet,
 tests and typecheck pass on the branch rebased on main. These go to
 {person}'s desk instead: anything touching grants or access, secrets, the
 mandate's brakes (recipes/mandate, gate scripts, factory.yaml's mandate
-settings), and any column/column change. When a PR conflicts with main,
-start a task to rebase or integrate it; don't resolve it by hand. App
+settings), and any column/column change. Merge each approved, green PR as
+soon as its task ends; don't batch them. When one conflicts with main,
+start a task that rebases *that PR's own branch* onto main and
+force-pushes it: no new branch, no new PR, no integration PR. Say in the
+task that pushing to that branch is allowed, and that each rebased commit
+keeps its Factory-Run trailers and adds the task's own. Don't resolve it
+by hand. App
 deploys still come from {person}'s laptop job until app_deploy is back on.
 
 In column/factory-exp-base and column/factory-exp-cyu only, never merge
